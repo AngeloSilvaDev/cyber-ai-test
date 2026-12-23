@@ -1,0 +1,54 @@
+# Default configuration for cyber-ai-test
+# Lightweight SSH brute-force log analyzer
+
+# Detection thresholds
+detection:
+  failed_attempt_threshold: 5      # Number of failed attempts to trigger alert
+  time_window_minutes: 5           # Time window for threshold (sliding)
+  min_unique_users_for_suspicious: 2  # Multiple users = suspicious
+  odd_hours_start: 0               # Hour (0-23) when odd hours begin
+  odd_hours_end: 6                 # Hour (0-23) when odd hours end
+
+# Severity scoring weights
+severity:
+  attempt_count_weight: 0.5
+  unique_users_weight: 0.2
+  velocity_weight: 0.15
+  odd_hours_weight: 0.1
+  pattern_weight: 0.05
+
+  # Thresholds for severity levels
+  low_max_score: 0.25
+  medium_max_score: 0.45
+  high_max_score: 0.7
+  # > 0.7 = CRITICAL
+
+# Known suspicious patterns
+patterns:
+  common_usernames:
+    - root
+    - admin
+    - administrator
+    - user
+    - test
+    - ubuntu
+    - pi
+    - oracle
+    - postgres
+    - mysql
+  credential_stuffing_indicators:
+    - sequential_usernames
+    - common_password_usernames
+
+# Output settings
+output:
+  default_format: "json"           # json or json-pretty
+  default_top_offenders: 10
+  include_raw_details: false       # Include raw log lines in alerts
+
+# Processing settings
+processing:
+  max_memory_mb: 500               # Soft memory limit
+  chunk_size: 10000                # Lines to process before GC
+  skip_malformed_lines: true
+  log_malformed_lines: false

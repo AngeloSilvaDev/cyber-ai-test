@@ -1,0 +1,27 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.env
+.env.*
+*.log
+!data/synthetic_logs/*.log
+
+.coverage*
+htmlcov/
+reports/*.json
+
+# Local data, credentials and build leftovers
+*.pem
+*.key
+*.pcap
+*.pcapng
+*.sqlite*
+*.db*
+.mypy_cache/
+*.bak
